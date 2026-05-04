@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UMI Product Detail</title>
+  <style>
+    :root {
+      --ink: #17252b;
+      --muted: #66747b;
+      --line: #d8eaed;
+      --aqua: #0c8da0;
+      --paper: #fbfdfc;
+      --soft: #eefafa;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: linear-gradient(120deg, #eefafa 0%, #fff 54%, #fff7df 100%);
+      font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", "Meiryo", "Noto Sans JP", Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .topbar {
+      min-height: 68px;
+      background: rgba(255, 255, 255, .86);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+
+    .topbar-inner,
+    .detail {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      font-weight: 900;
+    }
+
+    .back {
+      color: var(--aqua);
+      font-size: 14px;
+    }
+
+    .detail {
+      min-height: calc(100vh - 68px);
+      padding: 70px 0;
+      display: grid;
+      grid-template-columns: minmax(280px, .9fr) minmax(0, 1.1fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    .product-visual {
+      min-height: 560px;
+      padding: 34px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 24px 70px rgba(26, 97, 110, .12);
+      display: grid;
+      place-items: center;
+    }
+
+    .product-visual img {
+      width: 100%;
+      height: 500px;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 22px rgba(28, 74, 83, .12));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      padding: 7px 13px;
+      color: #0a7d8f;
+      background: rgba(19, 167, 182, .1);
+      border: 1px solid rgba(19, 167, 182, .18);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    h1 {
+      margin: 20px 0 16px;
+      font-size: clamp(36px, 5vw, 62px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin: 0 0 28px;
+      color: #40535a;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0 0 28px;
+    }
+
+    .spec {
+      min-height: 92px;
+      padding: 15px;
+      background: rgba(255, 255, 255, .72);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .spec b {
+      display: block;
+      font-size: 18px;
+    }
+
+    .spec span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .points {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .points li {
+      padding: 14px 16px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 820px) {
+      .detail {
+        grid-template-columns: 1fr;
+        padding: 36px 0 56px;
+        gap: 30px;
+      }
+
+      .product-visual {
+        min-height: 380px;
+      }
+
+      .product-visual img {
+        height: 330px;
+      }
+
+      .specs {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span>UMI Product Detail</span>
+      <a class="back" href="../index.html#products">戻る</a>
+    </div>
+  </header>
+
+  <main class="detail">
+    <div class="product-visual">
+      <img id="product-image" src="../assets/toilet-stick-combo.png" alt="">
+    </div>
+    <section>
+      <span class="eyebrow" id="product-category">Home Care</span>
+      <h1 id="product-title">馬桶清潔棒 組合装</h1>
+      <p class="lead" id="product-lead">海洋香りと薰衣草香りのセット展開。トイレの防汚、除味、清潔ケアをまとめて提案できます。</p>
+      <div class="specs">
+        <div class="spec">
+          <b id="spec-one">組合装</b>
+          <span>FORMAT</span>
+        </div>
+        <div class="spec">
+          <b id="spec-two">トイレ</b>
+          <span>SCENE</span>
+        </div>
+        <div class="spec">
+          <b id="spec-three">清潔・除味</b>
+          <span>VALUE</span>
+        </div>
+      </div>
+      <ul class="points" id="product-points"></ul>
+    </section>
+  </main>
+
+  <script>
+    const products = {
+      "toilet-stick-combo": {
+        title: "馬桶清潔棒 組合装",
+        category: "重点商品",
+        image: "../assets/toilet-stick-combo.png",
+        lead: "海洋香味と薰衣草香味を組み合わせたトイレ清潔セット。家庭用、ホテル、店舗備品まで提案しやすい主力商品です。",
+        specs: ["組合装", "トイレ", "防汚・除味"],
+        points: ["香り違いのセットで選びやすい売場を作れます。", "パッケージの色差が明確でECサムネイルでも伝わりやすい設計です。", "定期交換とまとめ買いを促しやすい商品構成です。"]
+      },
+      "mold-gel": {
+        title: "除かびジェル",
+        category: "浴室ケア",
+        image: "../assets/mold-gel.png",
+        lead: "ジェルが気になる場所に密着し、浴室、洗濯槽、トイレまわりのカビ汚れに使いやすい清掃アイテムです。",
+        specs: ["ジェル", "浴室", "密着洗浄"],
+        points: ["縦面や細い目地にも留まりやすい形状です。", "黄色とブルーのパッケージで洗浄力を視覚的に訴求します。", "水まわりシリーズの入口商品として配置しやすいです。"]
+      },
+      "anti-static-spray": {
+        title: "静電防止スプレー",
+        category: "衣類ケア",
+        image: "../assets/anti-static-spray.png",
+        lead: "衣類のまとわりやホコリ付着を抑え、外出前にも使いやすいミストタイプの衣類ケア商品です。",
+        specs: ["スプレー", "衣類", "静電気対策"],
+        points: ["小型ボトルで玄関やバッグにも置きやすいサイズです。", "衣類、制服、寝具まわりの補助ケアに使えます。", "清潔用品売場に衣類ケアの幅を加えられます。"]
+      },
+      "drain-cleaner": {
+        title: "管道疏通粉",
+        category: "排水口ケア",
+        image: "../assets/drain-cleaner.png",
+        lead: "排水口、浴室、キッチンのぬめりや毛髪詰まりをまとめてケアする、視認性の高いパウダー商品です。",
+        specs: ["粉末", "排水口", "詰まり対策"],
+        points: ["青い箱型パッケージで水まわり用途が伝わります。", "浴室、キッチン、洗面台に横断提案できます。", "まとめ買い訴求と相性の良い容量感です。"]
+      },
+      "formaldehyde-gel": {
+        title: "双仓双色除甲醛",
+        category: "空間ケア",
+        image: "../assets/formaldehyde-gel.png",
+        lead: "グリーンとパープルの二層ゲルで、室内のニオイと空気環境をケアする設置型アイテムです。",
+        specs: ["二層ゲル", "室内", "空間ケア"],
+        points: ["透明容器で残量が見えやすく、清潔感があります。", "リビング、玄関、収納スペースに置きやすい見た目です。", "香りと空間ケアを同時に訴求できます。"]
+      },
+      "washer-cleaner": {
+        title: "洗衣机槽毛发清洁粉",
+        category: "洗濯ケア",
+        image: "../assets/washer-cleaner.png",
+        lead: "洗濯槽の汚れ、ペット毛、衣類残りをすっきり洗浄する、洗濯まわりの清潔粉です。",
+        specs: ["粉末", "洗濯槽", "毛髪ケア"],
+        points: ["ペット家庭にも伝わりやすいビジュアル訴求です。", "洗濯機まわりの定期清掃商品として展開できます。", "淡い紫のパッケージで衣類ケア棚に馴染みます。"]
+      },
+      "baking-soda-cleaner": {
+        title: "小苏打清洁剂",
+        category: "キッチンケア",
+        image: "../assets/baking-soda-cleaner.png",
+        lead: "キッチン、鍋、シンク、衣類洗いに使える、重曹ベースのマルチ清掃パウダーです。",
+        specs: ["粉末", "キッチン", "多用途"],
+        points: ["日常清掃に使いやすい重曹訴求です。", "黄色のパッケージで棚上でも視認性があります。", "キッチンから衣類まで広い用途を説明できます。"]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const item = params.get("item") || "toilet-stick-combo";
+    const product = products[item] || products["toilet-stick-combo"];
+    document.title = `${product.title} | UMI Product Detail`;
+    document.getElementById("product-image").src = product.image;
+    document.getElementById("product-image").alt = product.title;
+    document.getElementById("product-category").textContent = product.category;
+    document.getElementById("product-title").textContent = product.title;
+    document.getElementById("product-lead").textContent = product.lead;
+    document.getElementById("spec-one").textContent = product.specs[0];
+    document.getElementById("spec-two").textContent = product.specs[1];
+    document.getElementById("spec-three").textContent = product.specs[2];
+    document.getElementById("product-points").innerHTML = product.points.map((point) => `<li>${point}</li>`).join("");
+  </script>
+</body>
+</html>

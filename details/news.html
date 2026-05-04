@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UMI News Detail</title>
+  <style>
+    :root {
+      --ink: #17252b;
+      --muted: #66747b;
+      --line: #d8eaed;
+      --aqua: #0c8da0;
+      --paper: #fbfdfc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", "Meiryo", "Noto Sans JP", Arial, sans-serif;
+      line-height: 1.75;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      min-height: 68px;
+      background: rgba(255, 255, 255, .9);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+
+    .topbar-inner,
+    .article {
+      width: min(920px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      font-weight: 900;
+    }
+
+    .back {
+      color: var(--aqua);
+      font-size: 14px;
+    }
+
+    .article {
+      padding: 76px 0 90px;
+    }
+
+    .meta {
+      display: flex;
+      gap: 14px;
+      color: var(--aqua);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    h1 {
+      margin: 16px 0 20px;
+      font-size: clamp(36px, 5vw, 64px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin: 0 0 34px;
+      color: #40535a;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .body {
+      padding: 34px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(28, 74, 83, .08);
+    }
+
+    .body h2 {
+      margin: 0 0 12px;
+      font-size: 25px;
+      letter-spacing: 0;
+    }
+
+    .body p {
+      margin: 0 0 24px;
+      color: #3d5258;
+      font-weight: 700;
+    }
+
+    .body p:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 640px) {
+      .article {
+        padding: 46px 0 64px;
+      }
+
+      .body {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span>UMI Corporate News</span>
+      <a class="back" href="../index.html#news">戻る</a>
+    </div>
+  </header>
+
+  <main class="article">
+    <div class="meta">
+      <span id="category">PRODUCT</span>
+      <time id="date" datetime="2026-05-04">2026.05.04</time>
+    </div>
+    <h1 id="title">馬桶清潔棒を組合装で展開する理由</h1>
+    <p class="lead" id="lead">香り違いをセットにすることで、家庭用にも業務用にも提案しやすい売場設計を実現します。</p>
+    <article class="body" id="body"></article>
+  </main>
+
+  <script>
+    const articles = {
+      "toilet-combo": {
+        category: "PRODUCT",
+        date: "2026.05.04",
+        title: "馬桶清潔棒を組合装で展開する理由",
+        lead: "香り違いをセットにすることで、家庭用にも業務用にも提案しやすい売場設計を実現します。",
+        sections: [
+          ["香りで選べる主力商品へ", "海洋香味と薰衣草香味を並べることで、単品よりも比較しやすく、用途や好みに合わせた購入を促せます。棚では色差が出やすく、ECではサムネイルの視認性が上がります。"],
+          ["補充しやすい商品設計", "トイレ清潔棒は定期交換のニーズがあるため、組合装にすることで家庭、ホテル、店舗備品の補充提案に向いています。"],
+          ["売場で伝えるポイント", "防汚、除味、清潔の3要素を短い言葉で整理し、香り名を見出しにすることで、初めてのお客様にも分かりやすい導線を作れます。"]
+        ]
+      },
+      "water-care": {
+        category: "CATEGORY",
+        date: "2026.04.18",
+        title: "水まわり清掃商品のシリーズ設計",
+        lead: "浴室、排水口、トイレを横断して選びやすくするためのパッケージと導線を整えました。",
+        sections: [
+          ["場所ごとの悩みに合わせる", "水まわり清掃は、浴室のカビ、排水口の詰まり、トイレのニオイなど悩みが明確です。商品名と用途タグを揃えることで選択の迷いを減らします。"],
+          ["シリーズ感と個性の両立", "UMIでは清潔感のあるブルー、ミント、ホワイトを基調にしながら、商品ごとの色差で用途を見分けられるよう整理しています。"],
+          ["棚とECの両方に対応", "店頭では遠目の視認性、ECでは一覧での比較しやすさを重視し、画像と短い説明文の組み合わせを整えています。"]
+        ]
+      },
+      "ec-display": {
+        category: "EC",
+        date: "2026.03.22",
+        title: "ECで伝わる家清用品の見せ方",
+        lead: "商品写真、用途タグ、レビュー導線を組み合わせ、比較しやすいページ構成を提案します。",
+        sections: [
+          ["写真は用途を伝える入口", "家清用品はパッケージだけでなく、使用場所や悩みが伝わる写真構成が重要です。商品画像、用途アイコン、短いベネフィットを近くに配置します。"],
+          ["レビューは購入前の不安を減らす", "水まわりや衣類ケアは効果への期待が大きいカテゴリです。実際の使用者コメントを入れることで、購入前の判断材料を増やせます。"],
+          ["詳細ページへの導線", "一覧では短く、詳細ページでは使い方、対象シーン、提案ポイントを深掘りすることで、卸先やECユーザーの理解を助けます。"]
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const key = params.get("article") || "toilet-combo";
+    const article = articles[key] || articles["toilet-combo"];
+    document.title = `${article.title} | UMI News`;
+    document.getElementById("category").textContent = article.category;
+    document.getElementById("date").textContent = article.date;
+    document.getElementById("title").textContent = article.title;
+    document.getElementById("lead").textContent = article.lead;
+    document.getElementById("body").innerHTML = article.sections
+      .map(([heading, text]) => `<h2>${heading}</h2><p>${text}</p>`)
+      .join("");
+  </script>
+</body>
+</html>
